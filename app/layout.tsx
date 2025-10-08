@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import { CartProvider } from "@/contexts/CartContext";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import React from "react";
+
+const inter = Inter({ subsets: ["latin"] });
+
+export const metadata: Metadata = {
+    title: "cyber - Интернет-магазин электроники",
+    description: "Купите лучшие гаджеты и электронику",
+};
+
+export default function RootLayout({
+                                       children,
+                                   }: Readonly<{
+    children: React.ReactNode;
+}>) {
+    return (
+        <html lang="ru">
+        <body className={inter.className}>
+        <CartProvider>
+            <Header />
+            {children}
+            <Footer />
+        </CartProvider>
+        </body>
+        </html>
+    );
+}
